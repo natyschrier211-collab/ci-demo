@@ -24,6 +24,11 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Use a secert
+        run: echo "The secret has ${#GREETING} characters"
+        env:
+            GREETING: ${{ secrets.GREETING}}
+
   deploy:
     needs: test
     runs-on: ubuntu-latest
